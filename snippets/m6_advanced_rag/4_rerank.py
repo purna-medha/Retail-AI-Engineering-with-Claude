@@ -27,13 +27,15 @@ client = Anthropic(api_key=os.environ["CLAUDE_API_KEY"])
 model = os.getenv("CLAUDE_MODEL", "claude-haiku-5-5")
 
 # Ask Claude to select the most relevant candidate, then answer from that passage.
+# max_tokens covers any thinking as well as the reply. With a tiny budget, a thinking
+# block can use all of it, and the reply arrives with no text (stop_reason "max_tokens").
 ranking = client.messages.create(
     model=model,
-    max_tokens=32,
+    max_tokens=512,
     system="Choose the passage that best answers the question. Reply with only its number.",
     messages=[{"role": "user", "content": f"Question: {question}\n\nPassages:\n{passages}"}],
 )
-number = ranking.content[0].text.strip()
+number = "\n".join(block.text for block in ranking.content if block.type == "text").strip()
 if number not in choices:
     raise ValueError(f"Expected one passage number. Claude returned {number!r}.")
 context = choices[number]
@@ -45,4 +47,4 @@ response = client.messages.create(
     system="Answer from the excerpt. Cite a rule ID when available. Say if evidence is missing.",
     messages=[{"role": "user", "content": f"Excerpt:\n{context}\n\nQuestion: {question}"}],
 )
-print("Claude:", response.content[0].text)
+print("Claude:", "\n".join(block.text for block in response.content if block.type == "text"))

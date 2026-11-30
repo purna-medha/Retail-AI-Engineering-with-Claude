@@ -6,6 +6,11 @@ readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
     "anthropic>=2.10.0",
+    "deepeval[inspect]>=4.3.6",
+    "fastembed>=0.9.1",
     "gradio>=6.32.0",
+    "llama-index>=0.14.26",
+    "llama-index-embeddings-fastembed>=0.8.0",
+    "llama-index-llms-anthropic>=0.13.0",
     "python-dotenv>=1.2.4",
 ]

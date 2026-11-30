@@ -1,4 +1,4 @@
-# RAG with LlamaIndex and Claude
+# M5 · RAG with LlamaIndex and Claude
 
 **AI Engineering with Claude · Tredence**
 
@@ -12,7 +12,7 @@ Start with a question and a policy excerpt. Then build the steps that find that 
 
 # Some questions need your own documents
 
-In M2, the chatbot fetched a statement from a known API route. Other questions require finding the right passage before the model can answer.
+In M3, the chatbot fetched a statement from a known API route. Other questions require finding the right passage before the model can answer.
 
 | Question | Where to look |
 | --- | --- |
@@ -55,7 +55,7 @@ A person selected the excerpt on the previous slide. In RAG, the application sel
 
 # Try the search first
 
-Copy [2_rag.py](../snippets/2_rag.py) to `snippets/2_rag_search.py`. Keep the code through `hits = retriever.retrieve(question)`. Replace the rest with these two lines.
+Copy [m5_rag/1_llamaindex.py](../snippets/m5_rag/1_llamaindex.py) to `snippets/m5_rag/2_search.py`. Keep the code through `hits = retriever.retrieve(question)`. Replace the rest with these two lines.
 
 ```python
 print(hits[0].node.metadata["file_name"])
@@ -64,7 +64,7 @@ print(hits[0].node.text)
 
 ```bash
 uv add anthropic fastembed llama-index-core llama-index-embeddings-fastembed python-dotenv
-uv run snippets/2_rag_search.py
+uv run snippets/m5_rag/2_search.py
 ```
 
 This runs without a Claude key. The first run downloads the local embedding model. Find the concentration rule in the excerpt from `portfolio-policy.md`.
@@ -180,11 +180,11 @@ LlamaIndex finds the excerpts. The same `client.messages.create(...)` call from 
 With a working `CLAUDE_API_KEY` in the repository’s `.env`, run from the repository root.
 
 ```bash
-uv run snippets/2_rag.py
+uv run snippets/m5_rag/1_llamaindex.py
 ```
 
 ```python
-print(response.content[0].text)
+print("\n".join(block.text for block in response.content if block.type == "text"))
 print("Sources:", [hit.node.metadata["file_name"] for hit in hits])
 ```
 
@@ -204,7 +204,7 @@ Which line selects the evidence? Which line sends it to Claude?
 
 # Open up the index when you need to inspect a step
 
-The [detailed notes](../snippets/2_rag.md) show the splitter and retriever. In a copy of the runnable script, import `SentenceSplitter` from `llama_index.core.node_parser` and try these lines after `documents` and `question` are defined.
+The [detailed notes](../snippets/m5_rag/1_llamaindex.md) show the splitter and retriever. In a copy of the runnable script, import `SentenceSplitter` from `llama_index.core.node_parser` and try these lines after `documents` and `question` are defined.
 
 ```python
 splitter = SentenceSplitter(chunk_size=80, chunk_overlap=10)
@@ -219,7 +219,7 @@ Print `len(documents)`, `len(nodes)`, and the text of the first hit. **Which obj
 
 # Mini lab · Check a known answer and a missing one
 
-Change the `question` line in the search copy and inspect the evidence. With Claude configured, try the same question in `2_rag.py` and check its answer against the excerpts.
+Change the `question` line in the search copy and inspect the evidence. With Claude configured, try the same question in `m5_rag/1_llamaindex.py` and check its answer against the excerpts.
 
 | Try this question | What to check |
 | --- | --- |

@@ -20,7 +20,7 @@ uv run python -c "import sys; print('Project Python works'); print(sys.executabl
 If both pass, run your script:
 
 ```powershell
-uv run python hello-world.py
+uv run python ../snippets/m0_python/0_hello_world.py
 ```
 
 ## 2. Match the failure to a cause
@@ -33,7 +33,7 @@ uv run python hello-world.py
 | Basic test passes; project startup fails | Check the error: `.venv` may be broken, or project dependency installation may have failed. |
 | `No module named ...` after Python starts | Run `uv sync` for declared dependencies. If the package is missing from `pyproject.toml`, add its package name with `uv add`. |
 | Download, proxy, or certificate error | Check the VM's network/proxy/certificate setup; this does not establish a Python runtime failure. |
-| Script file cannot be found | Open the folder containing `hello-world.py`, or provide its full path. |
+| Script file cannot be found | Run from `demo_bank_nano_sandbox/` so the path `../snippets/m0_python/0_hello_world.py` resolves, or provide the full path. |
 
 ### Wrong version
 
@@ -57,7 +57,7 @@ If that succeeds, clear the overrides for this terminal and retry:
 ```powershell
 Remove-Item Env:PYTHONHOME -ErrorAction SilentlyContinue
 Remove-Item Env:PYTHONPATH -ErrorAction SilentlyContinue
-uv run python hello-world.py
+uv run python ../snippets/m0_python/0_hello_world.py
 ```
 
 If this fixes it, remove or correct the offending entries in Windows **Environment Variables**, then reopen PowerShell. `encodings` ships with Python; do not install it with pip.

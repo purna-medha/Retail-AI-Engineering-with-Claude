@@ -102,35 +102,5 @@ def statement(account_id: str, year: int = Path(ge=1), month: int = Path(ge=1, l
             "current_balance": account.balance, "transactions": transactions}
 
 
-# AI exercises
-# Required libraries: litellm & anthropic
-def chatbot(message: str):
-    from anthropic import Anthropic
-    client = Anthropic(api_key=getenv("CLAUDE_API_KEY"))
-    client_response = client.messages.create(
-        model = "claude-haiku-5-5",
-        messages = [{"role": "user", "content": message}],
-        max_tokens = 124,
-        # or "claude-instant-v1"
-    )
-    client_response_text = client_response.content[0].text
-    return client_response_text
-    
-
-def build_chatbot_interface():
-    import gradio as gr
-    gr.Interface(fn=chatbot, inputs="textbox", outputs="textbox").launch(share = True)
-
-def rag(question: str):
-    pass
-
-
-def agent(query: str):
-    pass
-
-
 if __name__ == "__main__":
-    port = 8000
-    build_chatbot_interface()
-    uvicorn.run(app, port= port, host="0.0.0.0", share= True)
-
+    uvicorn.run(app, host="0.0.0.0", port=8000)

@@ -1,5 +1,14 @@
+# /// script
+# requires-python = ">=3.13"
+# dependencies = [
+#     "anthropic>=2.10.0",
+#     "deepeval>=4.3.6",
+#     "python-dotenv>=1.2.4",
+# ]
+# ///
 # Simple LLM eval: one test case, one GEval metric, a Claude judge.
-# uv run --with deepeval --with anthropic --with python-dotenv deepeval test run snippets/m10_1_eval_llm_output.py
+# Run as a script:   uv run snippets/m8_eval/1_llm_output.py
+# Run as a test:     uv run --with deepeval --with anthropic --with python-dotenv deepeval test run snippets/m8_eval/1_llm_output.py
 import os
 
 from anthropic import Anthropic
@@ -42,3 +51,9 @@ def test_correctness():
         expected_output="Net flow was 4,820 USD: 5,000 USD deposited minus 180 USD withdrawn.",
     )
     assert_test(test_case, [correctness_metric])
+
+
+# pytest and `deepeval test run` call test_ functions for you. Plain `uv run` doesn't, so call it here.
+if __name__ == "__main__":
+    test_correctness()
+    print("test_correctness passed")

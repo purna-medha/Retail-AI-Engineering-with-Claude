@@ -1,10 +1,10 @@
 # Nano Bank
 
-A small FastAPI + SQLite banking API for classroom exercises. The `chatbot`, `rag`, and `agent` functions are placeholders for students to implement.
+A small FastAPI + SQLite banking API for classroom exercises. `nano-bank.py` is the bank. `nano-bank-ai.py` adds a chatbot, RAG and an agent that use the bank's API.
 
 ## Run
 
-Requires Python 3.10+ and `uv`. From this folder:
+Requires Python 3.13+ and `uv`. From this folder:
 
 ```bash
 # Skip if `pyproject.toml` already exists.
@@ -20,6 +20,22 @@ uv run nano-bank.py
 ```
 
 Open http://127.0.0.1:8000/docs to try the API.
+
+## Run the AI features
+
+Keep the server running. In a second terminal, from this folder:
+
+```bash
+uv run nano-bank-ai.py
+```
+
+Open http://127.0.0.1:7860. Each tab is one application pattern, and each talks to the bank over HTTP:
+
+- **Chatbot**: one Claude call, with the account balance in the system prompt.
+- **RAG**: LlamaIndex embeds the `rag_guides/` files, retrieves the one closest to the question, and Claude answers from it.
+- **Agent**: Claude calls `get_statement`, `deposit_money` and `withdraw_money`, which call the bank's API. The bank's checks still apply, so an oversized withdrawal is refused.
+
+The AI features need `CLAUDE_API_KEY` in a `.env` file in this folder or a parent folder. The bank itself needs no key.
 
 ## Run the client
 

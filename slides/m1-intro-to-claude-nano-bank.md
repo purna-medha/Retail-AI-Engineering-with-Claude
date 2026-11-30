@@ -38,7 +38,7 @@ code walkthroughs, and score the lab result together. For 40 minutes, give
 pairs five extra minutes to compare two Claude tiers on the same prompt.
 
 Before class, run `uv run python nano-bank.py` from
-`nano-sandbox-bank-snippets/` if yesterday’s server is stopped. Open
+`demo_bank_nano_sandbox/` if yesterday’s server is stopped. Open
 http://127.0.0.1:8000/docs and Anthropic Console. The lab has a printed fixture
 and a scored example for a no-credentials walkthrough.
 -->
@@ -244,7 +244,7 @@ def call_claude(prompt, api_key, model_id):
     return "\n".join(b.text for b in reply.content if b.type == "text")
 ```
 
-Live Claude smoke test: `claude_101.py`
+Live Claude smoke test: `m1_claude/1_first_call.py`
 
 <!--
 Read down the left edge, not across: client, call, return. Three vendors, one
@@ -254,14 +254,14 @@ one real design difference worth pausing on.
 Claude returns a list of content blocks rather than a string, because a
 response may contain thinking blocks before the text. `reply.content[0].text`
 is the bug everyone writes first; picking the text block is the fix. That is
-the first hint of something M2 makes central: a model call is structured, not
+the first hint of something M3 makes central: a model call is structured, not
 a string in and a string out.
 
 These are comparison excerpts. Each uses its own SDK imports, API key, and
 configured model ID. Teach the Claude block live. If API access is ready, run
 the existing smoke test from the repository root:
 
-    uv run --no-project --with anthropic --with python-dotenv python claude_101.py
+    uv run --no-project --with anthropic --with python-dotenv python m1_claude/1_first_call.py
 
 The smoke test reads CLAUDE_API_KEY from the environment or .env. Its only
 input is a connectivity check. Use Anthropic Console if the batch is already
@@ -573,5 +573,5 @@ This is a worked example. The first sentence earns three points. The last
 sentence fails the missing-information check. A correct reply would say that
 January’s closing balance is unavailable. The app could retrieve a historical
 balance if a suitable source were available. Use the failed check as the first
-example for M2 prompt engineering.
+example for M4 prompt engineering.
 -->

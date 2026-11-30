@@ -24,7 +24,7 @@ Settings.llm = Anthropic(
 )
 Settings.embed_model = FastEmbedEmbedding(model_name="BAAI/bge-small-en-v1.5")
 
-POLICY_DIR = Path(__file__).with_name("rag_policies")
+POLICY_DIR = Path(__file__).resolve().parent.parent / "rag_policies"
 
 documents = SimpleDirectoryReader(input_dir=str(POLICY_DIR)).load_data()
 index = VectorStoreIndex.from_documents(documents)

@@ -1,5 +1,5 @@
 # Kinds of testing, on the same tiny calculator.
-# Run: uv run --with pytest pytest snippets/pytest_101/test_kinds_of_testing.py -v
+# Run: uv run --with pytest pytest snippets/m8_eval/5_pytest_basics/test_kinds_of_testing.py -v
 import os
 from unittest.mock import patch
 

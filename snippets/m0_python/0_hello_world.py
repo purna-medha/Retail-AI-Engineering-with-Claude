@@ -1,6 +1,6 @@
 print("Simple Python Program running with UV")
-# run with python hello-world.py
-# or run with uv run hello-world.py
+# From the repository root: python snippets/m0_python/0_hello_world.py
+# or: uv run python snippets/m0_python/0_hello_world.py
 
 """
 Python Components

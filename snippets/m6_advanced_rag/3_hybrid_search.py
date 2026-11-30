@@ -34,4 +34,4 @@ response = client.messages.create(
     system="Answer from the excerpts. Cite a rule ID when available. Say if evidence is missing.",
     messages=[{"role": "user", "content": f"Excerpts:\n{context}\n\nQuestion: {question}"}],
 )
-print("Claude:", response.content[0].text)
+print("Claude:", "\n".join(block.text for block in response.content if block.type == "text"))

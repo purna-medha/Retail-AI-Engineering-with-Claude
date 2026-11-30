@@ -1,4 +1,4 @@
-# M10 · Evaluate LLM, RAG, and Agent Outputs with DeepEval
+# M8 · Evaluate LLM, RAG, and Agent Outputs with DeepEval
 
 Turn "it looked right when I tried it" into a check you can repeat after every change.
 
@@ -14,7 +14,7 @@ Turn "it looked right when I tried it" into a check you can repeat after every c
 | 3 · Three applications | A plain answer, RAG, and an agent: concept → feature → working example |
 | 4 · Put it to work | A test suite, a lab, and the improvement loop |
 
-<!-- Builds on M2 (the statement assistant), M6 (retrieval and faithfulness checks), and M8 (the net-flow agent). Every snippet runs on its own with uv. -->
+<!-- Builds on M3 (the statement assistant), M6 (retrieval and faithfulness checks), and M7 (the net-flow agent). Every snippet runs on its own with uv. -->
 
 ---
 
@@ -47,7 +47,7 @@ Model output varies between runs, and a prompt fix for one question can break an
 
 # What goes wrong in AI applications
 
-| Failure | Nano Bank example | Where M10 catches it |
+| Failure | Nano Bank example | Where M8 catches it |
 | --- | --- | --- |
 | Confident but wrong | Today’s balance called January’s closing balance | 3a, Part 4 |
 | Varies between runs | The same correct answer is worded differently each time, so `==` breaks | 3a |
@@ -64,9 +64,9 @@ Ordinary software fails loudly with an error. AI applications often fail quietly
 
 | Application | Question the evaluation answers |
 | --- | --- |
-| Single model call (M2) | Is the answer correct and on topic? |
+| Single model call (M3) | Is the answer correct and on topic? |
 | RAG (M5–M6) | Did retrieval find the evidence? Did the answer stay inside it? |
-| Agent (M8) | Did it take a sensible path? Did it finish the task? |
+| Agent (M7) | Did it take a sensible path? Did it finish the task? |
 
 Each row adds fields to the same test case. The rest of the module follows this order.
 
@@ -202,13 +202,13 @@ from deepeval.models import AnthropicModel
 judge = AnthropicModel(model="claude-haiku-5-5", api_key=os.environ["CLAUDE_API_KEY"])
 ```
 
-Every M10 snippet uses Haiku as the application and the judge, which keeps runs cheap. A small judge is less consistent with vague criteria, so write criteria that say exactly what passes. If scores flip between runs, try a larger judge model. Add `DEEPEVAL_TELEMETRY_OPT_OUT=1` to `.env` if you don't want DeepEval to send usage telemetry. [DeepEval Anthropic models](https://deepeval.com/integrations/models/anthropic)
+Every M8 snippet uses Haiku as the application and the judge, which keeps runs cheap. A small judge is less consistent with vague criteria, so write criteria that say exactly what passes. If scores flip between runs, try a larger judge model. Add `DEEPEVAL_TELEMETRY_OPT_OUT=1` to `.env` if you don't want DeepEval to send usage telemetry. [DeepEval Anthropic models](https://deepeval.com/integrations/models/anthropic)
 
 ---
 
 # 3a · Score a plain answer
 
-**Application.** The M2 statement assistant receives the January statement JSON and a question.
+**Application.** The M3 statement assistant receives the January statement JSON and a question.
 
 **One metric.** `GEval` named Correctness reads the actual and expected output and asks: is the answer correct?
 
@@ -246,7 +246,7 @@ Set `CLAUDE_API_KEY` in the repository’s `.env`. From the repository root:
 
 ```bash
 uv run --with deepeval --with anthropic --with python-dotenv \
-  deepeval test run snippets/m10_1_eval_llm_output.py
+  deepeval test run snippets/m8_eval/1_llm_output.py
 ```
 
 ```text
@@ -255,6 +255,8 @@ uv run --with deepeval --with anthropic --with python-dotenv \
 ```
 
 `deepeval test run` runs pytest, so only functions named `test_…` count as tests. Code outside a test function still runs, but the runner reports **“No test cases found.”**
+
+Plain `uv run snippets/m8_eval/1_llm_output.py` also works: the file calls `test_correctness()` itself at the bottom and prints `test_correctness passed`. Use `deepeval test run` to see the results table with the score.
 
 ---
 
@@ -381,7 +383,7 @@ The retriever returns **one** excerpt per question.
 # Code-along · Run the RAG evaluation
 
 ```bash
-uv run snippets/m10_2_eval_rag.py
+uv run snippets/m8_eval/2_rag.py
 ```
 
 ```text
@@ -445,7 +447,7 @@ The snippet uses the strict setting. Check what a metric actually tests before y
 
 # 3c · An agent’s answer hides how it got there
 
-The final reply of the M8 agent can look the same whether it used the tool or guessed.
+The final reply of the M7 agent can look the same whether it used the tool or guessed.
 
 | What you inspect | What it shows |
 | --- | --- |
@@ -481,7 +483,7 @@ from deepeval.integrations.llama_index import instrument_llama_index
 instrument_llama_index(instrument.get_dispatcher())
 ```
 
-The agent is the M8 LlamaIndex `FunctionAgent` with the same `get_net_flow` tool. Its code doesn’t change. DeepEval listens to LlamaIndex’s events and records each run as a trace. [DeepEval LlamaIndex integration](https://deepeval.com/integrations/frameworks/llamaindex)
+The agent is the M7 LlamaIndex `FunctionAgent` with the same `get_net_flow` tool. Its code doesn’t change. DeepEval listens to LlamaIndex’s events and records each run as a trace. [DeepEval LlamaIndex integration](https://deepeval.com/integrations/frameworks/llamaindex)
 
 ---
 
@@ -502,7 +504,7 @@ for golden in dataset.evals_iterator(metrics=[task_completion]):
 # Code-along · Evaluate the agent on three goldens
 
 ```bash
-uv run snippets/m10_3_eval_agent.py
+uv run snippets/m8_eval/3_agent.py
 ```
 
 ```text
@@ -579,7 +581,7 @@ The agent did the right thing: it reported the gap. The judge inferred the task 
 
 # Optional · Check the path with exact rules
 
-Task completion is a judgment. When the correct path is known, check it in code too. The [tool-correctness snippet](../snippets/m10_3b_eval_agent_tool_correctness.py) records `tools_called` and compares them with `expected_tools`:
+Task completion is a judgment. When the correct path is known, check it in code too. The [tool-correctness snippet](../snippets/m8_eval/4_agent_tool_rules.py) records `tools_called` and compares them with `expected_tools`:
 
 | Run | Tool Correctness | Task Completion |
 | --- | --- | --- |
@@ -602,7 +604,7 @@ The agent goldens had inputs only. Here each golden also carries an **expected o
 
 Include cases that should be refused or qualified. Those are the ones a confident model gets wrong.
 
-New to pytest? Start with the [pytest quickstart](../snippets/pytest_101/pytest_quickstart.md): test discovery, `parametrize`, fixtures, and reading a failure.
+New to pytest? Start with the [pytest quickstart](../snippets/m8_eval/5_pytest_basics/pytest_quickstart.md): test discovery, `parametrize`, fixtures, and reading a failure.
 
 ---
 
@@ -632,7 +634,7 @@ A failing metric raises `AssertionError` with its score and reason.
 
 ```bash
 uv run --with deepeval --with anthropic --with python-dotenv --with pytest \
-  pytest snippets/m10_4_test_statement_bot.py -v
+  pytest snippets/m8_eval/6_test_statement_bot.py -v
 ```
 
 ```text

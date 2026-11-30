@@ -28,7 +28,7 @@ TOP_K = 1  # How many excerpts to retrieve. Try 2 and compare the scores.
 
 # 1 · The RAG app from M5: search the policy files, then answer from what was found.
 Settings.embed_model = FastEmbedEmbedding(model_name="BAAI/bge-small-en-v1.5")
-documents = SimpleDirectoryReader(input_dir=str(Path(__file__).with_name("rag_policies"))).load_data()
+documents = SimpleDirectoryReader(input_dir=str(Path(__file__).resolve().parent.parent / "rag_policies")).load_data()
 index = VectorStoreIndex.from_documents(documents)
 client = Anthropic(api_key=os.environ["CLAUDE_API_KEY"])
 

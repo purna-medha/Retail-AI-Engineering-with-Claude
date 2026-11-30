@@ -11,7 +11,7 @@ from llama_index.embeddings.fastembed import FastEmbedEmbedding
 
 load_dotenv()
 Settings.embed_model = FastEmbedEmbedding(model_name="BAAI/bge-small-en-v1.5")
-policy_dir = Path(__file__).with_name("rag_policies")
+policy_dir = Path(__file__).resolve().parent.parent / "rag_policies"
 
 documents = SimpleDirectoryReader(input_dir=str(policy_dir)).load_data()
 parser = SentenceWindowNodeParser.from_defaults(window_size=1)
@@ -35,5 +35,5 @@ response = client.messages.create(
     system="Answer from the excerpt. Cite the source. Say if evidence is missing.",
     messages=[{"role": "user", "content": f"Source: {source}\n{answer_window}\n\nQuestion: {question}"}],
 )
-print("Claude:", response.content[0].text)
+print("Claude:", "\n".join(block.text for block in response.content if block.type == "text"))
 print("Source:", source)

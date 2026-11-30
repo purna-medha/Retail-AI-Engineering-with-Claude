@@ -1,4 +1,4 @@
-# Tests for calculator.py. Run: uv run --with pytest pytest snippets/pytest_101 -v
+# Tests for calculator.py. Run: uv run --with pytest pytest snippets/m8_eval/5_pytest_basics -v
 import pytest
 
 import calculator

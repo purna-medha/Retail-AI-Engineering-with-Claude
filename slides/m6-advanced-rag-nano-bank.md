@@ -210,7 +210,7 @@ Explain your choice. Check it against the debrief after the code-along.
 
 # Code-along · Predict the result first
 
-The [standalone snippet](../snippets/3_advanced_rag.py) lets you try the same idea with the [classroom portfolio policy](../snippets/rag_policies/portfolio-policy.md).
+The [standalone snippet](../snippets/m6_advanced_rag/1_codealong.py) lets you try the same idea with the [classroom portfolio policy](../snippets/rag_policies/portfolio-policy.md).
 
 **Question** “Is a position at exactly 35% allowed, and what happens above the limit?”
 
@@ -224,7 +224,7 @@ Set `CLAUDE_API_KEY` in the repo's `.env`. From the repository root, install the
 
 ```bash
 uv add anthropic fastembed llama-index-core llama-index-embeddings-fastembed python-dotenv
-uv run snippets/3_advanced_rag.py
+uv run snippets/m6_advanced_rag/1_codealong.py
 ```
 
 | Output | What to notice |
@@ -298,11 +298,11 @@ Run these from the repository root. Predict what changes before each run.
 
 | Concept and snippet | Command | Look for |
 | --- | --- | --- |
-| [Evaluation](../snippets/rag_evaluate.py) | `uv run snippets/rag_evaluate.py` | Inspect the actual retrieved evidence and compare Claude's answer with the expected facts |
-| [Sentence windows](../snippets/3_advanced_rag.py) | `uv run snippets/3_advanced_rag.py` | The neighbor adds the missing fact |
-| [Hybrid search](../snippets/rag_hybrid_search.py) | `uv run snippets/rag_hybrid_search.py` | The exact match adds rule `DQ-042` to the evidence Claude sees |
-| [Reranking](../snippets/rag_rerank.py) | `uv run snippets/rag_rerank.py` | Claude ranks the candidates, then answers using the top result |
-| [Query decomposition](../snippets/rag_query_decomposition.py) | `uv run snippets/rag_query_decomposition.py` | Two searches supply separate facts for one answer |
+| [Evaluation](../snippets/m6_advanced_rag/2_evaluate.py) | `uv run snippets/m6_advanced_rag/2_evaluate.py` | Inspect the actual retrieved evidence and compare Claude's answer with the expected facts |
+| [Sentence windows](../snippets/m6_advanced_rag/1_codealong.py) | `uv run snippets/m6_advanced_rag/1_codealong.py` | The neighbor adds the missing fact |
+| [Hybrid search](../snippets/m6_advanced_rag/3_hybrid_search.py) | `uv run snippets/m6_advanced_rag/3_hybrid_search.py` | The exact match adds rule `DQ-042` to the evidence Claude sees |
+| [Reranking](../snippets/m6_advanced_rag/4_rerank.py) | `uv run snippets/m6_advanced_rag/4_rerank.py` | Claude ranks the candidates, then answers using the top result |
+| [Query decomposition](../snippets/m6_advanced_rag/5_query_decomposition.py) | `uv run snippets/m6_advanced_rag/5_query_decomposition.py` | Two searches supply separate facts for one answer |
 
 In each snippet, find the LlamaIndex retrieval step and the `client.messages.create(...)` call that sends the selected evidence to Claude.
 

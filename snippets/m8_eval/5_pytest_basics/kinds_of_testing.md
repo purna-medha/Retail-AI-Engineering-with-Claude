@@ -5,7 +5,7 @@ The [pytest quickstart](pytest_quickstart.md) taught how to write and run tests.
 All examples are in [`test_kinds_of_testing.py`](test_kinds_of_testing.py). From the repository root:
 
 ```bash
-uv run --with pytest pytest snippets/pytest_101/test_kinds_of_testing.py -v -rs
+uv run --with pytest pytest snippets/m8_eval/5_pytest_basics/test_kinds_of_testing.py -v -rs
 ```
 
 ```text
@@ -52,14 +52,14 @@ def test_smoke_calculator_works():
 `@pytest.mark.smoke` is a **marker**: a label you can select by. Run only the smoke tests:
 
 ```bash
-uv run --with pytest pytest snippets/pytest_101 -m smoke
+uv run --with pytest pytest snippets/m8_eval/5_pytest_basics -m smoke
 ```
 
 ```text
 1 passed, 19 deselected in 0.01s
 ```
 
-**In AI apps:** [`claude_101.py`](../claude_101.py) is a smoke test. It sends “Reply with only: API key works!” If that fails, nothing else that calls Claude will work, so check it first.
+**In AI apps:** [`m1_claude/1_first_call.py`](../../m1_claude/1_first_call.py) is a smoke test. It sends “Reply with only: API key works!” If that fails, nothing else that calls Claude will work, so check it first.
 
 ---
 
@@ -149,7 +149,7 @@ Integration tests are slow, need keys and a network, and can cost money. Three h
 Run the real one, with the libraries and your key:
 
 ```bash
-uv run --with pytest --with anthropic --with python-dotenv pytest snippets/pytest_101 -m integration -v
+uv run --with pytest --with anthropic --with python-dotenv pytest snippets/m8_eval/5_pytest_basics -m integration -v
 ```
 
 ```text
@@ -194,7 +194,7 @@ def test_average_of_generator():
 ## 7 · Coverage: which lines did no test run?
 
 ```bash
-cd snippets/pytest_101
+cd snippets/m8_eval/5_pytest_basics
 uv run --with pytest --with pytest-cov pytest --cov=calculator --cov-report=term-missing -m "not integration"
 ```
 

@@ -16,7 +16,7 @@ This guide uses a deliberately tiny calculator so all your attention goes to **t
 From the repository root:
 
 ```bash
-uv run --with pytest pytest snippets/pytest_101 -v
+uv run --with pytest pytest snippets/m8_eval/5_pytest_basics -v
 ```
 
 ```text
@@ -217,10 +217,10 @@ The fake lasts only for this one test. This tests **your** logic (multiply and r
 
 | Command | What it does |
 | --- | --- |
-| `pytest snippets/pytest_101 -v` | One line per test |
-| `pytest snippets/pytest_101 -k divide` | Only tests whose name contains "divide" (`5 passed, 8 deselected`) |
-| `pytest snippets/pytest_101 -x` | Stop at the first failure |
-| `pytest snippets/pytest_101/test_calculator.py::test_add_floats` | Run one test |
+| `pytest snippets/m8_eval/5_pytest_basics -v` | One line per test |
+| `pytest snippets/m8_eval/5_pytest_basics -k divide` | Only tests whose name contains "divide" (`5 passed, 8 deselected`) |
+| `pytest snippets/m8_eval/5_pytest_basics -x` | Stop at the first failure |
+| `pytest snippets/m8_eval/5_pytest_basics/test_calculator.py::test_add_floats` | Run one test |
 
 Prefix each with `uv run --with pytest`.
 

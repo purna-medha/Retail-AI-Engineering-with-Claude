@@ -1,4 +1,4 @@
-# M8 · Build Your First Agent with Claude
+# M7 · Build Your First Agent with Claude
 
 Build an application that uses a model to choose its next step, then checks what that step accomplished.
 
@@ -175,11 +175,11 @@ A classroom dictionary stands in for the statement records.
 
 # Code-along · Run your first tool-using agent
 
-Set `CLAUDE_API_KEY` in the repository’s `.env`. From the repository root, run the [single-tool snippet](../snippets/m8_bank_tool.py).
+Set `CLAUDE_API_KEY` in the repository’s `.env`. From the repository root, run the [single-tool snippet](../snippets/m7_agents/1_bank_tool.py).
 
 ```bash
 uv add anthropic python-dotenv
-uv run snippets/m8_bank_tool.py
+uv run snippets/m7_agents/1_bank_tool.py
 ```
 
 Look for `Tool result: January 4,820 USD` and then Claude’s answer. The first line comes from the Python function.
@@ -208,7 +208,7 @@ def get_net_flow(month: str) -> str:
 question = "What was January's net flow?"
 runner = client.beta.messages.tool_runner(
     model=os.getenv("CLAUDE_MODEL", "claude-haiku-5-5"),
-    max_tokens=128,
+    max_tokens=512,
     max_iterations=4,
     system="Use the tool for recorded amounts.",
     tools=[get_net_flow],
@@ -232,7 +232,7 @@ The runner sends the request, executes the requested function, and gives Claude 
 Request one month → read the result → request the other month → compare
 ```
 
-Run the [agent loop snippet](../snippets/m8_bank_agent.py) with `uv run snippets/m8_bank_agent.py`. It uses the same Python function and prints each Claude turn so you can follow the lookups.
+Run the [agent loop snippet](../snippets/m7_agents/2_bank_agent.py) with `uv run snippets/m7_agents/2_bank_agent.py`. It uses the same Python function and prints each Claude turn so you can follow the lookups.
 
 ---
 
@@ -242,7 +242,7 @@ Run the [agent loop snippet](../snippets/m8_bank_agent.py) with `uv run snippets
 for reply in runner:
     print("Claude turn:", reply.stop_reason)
     if reply.stop_reason == "end_turn":
-        print("Claude:", reply.content[0].text)
+        print("Claude:", "\n".join(block.text for block in reply.content if block.type == "text"))
 ```
 
 `tool_use` means Claude asked for a lookup. The runner calls the function and returns its result. `end_turn` means Claude finished its reply. [Claude SDK tool runner](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-runner)
@@ -287,7 +287,7 @@ The runner keeps the question, tool requests, and results available to Claude as
 
 **Done when** you can explain why Claude chose each action and whether the results supported its reply.
 
-**Try it in LlamaIndex.** The [LlamaIndex snippet](../snippets/m8_bank_llamaindex_agent.py) uses the same lookup and comparison question. Follow its `uv add` comment, then run `uv run snippets/m8_bank_llamaindex_agent.py`.
+**Try it in LlamaIndex.** The [LlamaIndex snippet](../snippets/m7_agents/3_bank_agent_llamaindex.py) uses the same lookup and comparison question. Follow its `uv add` comment, then run `uv run snippets/m7_agents/3_bank_agent_llamaindex.py`.
 
 ---
 

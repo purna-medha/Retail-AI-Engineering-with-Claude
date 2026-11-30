@@ -6,66 +6,25 @@ paginate: true
 
 <!-- _class: lead -->
 
-# M2.0 · AI Application Patterns
+# M3.0 · AI Application Patterns
 
-Build a chatbot from the M1 Claude call. Then choose the simplest application pattern that meets the next requirement.
+Build a chatbot from the M1 Claude call and the M2 Gradio interface. Then choose the simplest application pattern that meets the next requirement.
 
-- Build a browser chat with **Gradio**.
+- Start from the **M2 chat interface**.
 - Give the chatbot **Nano Bank statement facts**.
 - Compare **direct calls, structured output, RAG, fine-tuning, and agents**.
 
 <!--
-Plan for 38 minutes: 7 Claude and Gradio, 7 Nano Bank mini lab, 2 request boundaries, 10 five patterns and selection, 10 pattern lab, and 2 close. For a 30-minute session, demo the Nano Bank wiring as a group and give each team one case in Lab 2. For 40 minutes, let teams compare cases and defend a rejected alternative. Preinstall the Gradio demo dependencies and confirm Nano Bank is running before class.
+Plan for 33 minutes: 2 recap of the M2 chatbot, 7 Nano Bank mini lab, 2 request boundaries, 10 five patterns and selection, 10 pattern lab, and 2 close. For a 30-minute session, demo the Nano Bank wiring as a group and give each team one case in Lab 2. For 40 minutes, let teams compare cases and defend a rejected alternative. Preinstall the Gradio demo dependencies and confirm Nano Bank is running before class.
 
 The source deck’s model selection material is available in the appendix. Keep the core session focused on choosing and testing application patterns.
 -->
 
 ---
 
-# M2.1 · Start with the M1 Claude call
+# M3.1 · Recap · The M2 chatbot already sends the whole conversation
 
-In `claude_101_old.py`, the client sends a single message and prints a reply.
-
-```python
-response = client.messages.create(
-    model="claude-haiku-5-5",
-    max_tokens=32,
-    messages=[{"role": "user", "content": "Reply with only: API key works!"}],
-)
-```
-
-The new chatbot uses the same Messages API call. The browser supplies the current message and the earlier turns.
-
-<!--
-Open the old file and point at load_dotenv, Anthropic, and messages.create. The original smoke test used CLAUDE_API_KEY. The new demo uses the same key and accepts an optional CLAUDE_MODEL environment variable for a different model ID available to the account.
-Reference: https://platform.claude.com/docs/en/api/python/messages/create
--->
-
----
-
-# M2.1 · Put a browser interface around the call
-
-```python
-chat = gr.ChatInterface(reply, title="Claude chatbot")
-chat.launch(server_name="127.0.0.1", share=False)
-```
-
-From the repository root, with `CLAUDE_API_KEY` configured:
-
-```bash
-uv run --python 3.13 claude_101_gradio.py
-```
-
-Open the local URL printed in the terminal.
-
-<!--
-Show the dependency header in claude_101_gradio.py. uv reads it and installs the script's dependencies. Gradio calls reply(message, history) every time the user sends a message. The Claude client and model are configured once at the top of the file, as in the M1 script. If learners see KeyError for CLAUDE_API_KEY, check the .env file or terminal environment. Use the instructor's UI if pairs are waiting on setup.
-Reference: https://gradio.app/docs/gradio/chatinterface
--->
-
----
-
-# M2.1 · Turn history into a model request
+`gr.ChatInterface` from M2 calls `reply(message, history)` for every message. Run it with `uv run snippets/m3_patterns/1_gradio_chatbot.py`.
 
 ```python
 def reply(message, history):
@@ -87,38 +46,38 @@ def reply(message, history):
     return "\n".join(text) or "Claude returned no text."
 ```
 
-**Try two turns:** “Call me Sam.” Then “What name did I give you?”
+**Check two turns:** "Call me Sam." Then "What name did I give you?" The lab changes only what goes into `message`.
 
 <!--
-Each item in history is a dictionary. In the loop, earlier_message is the dictionary for one previous message. Copy its role and content, then add the new user message after the loop. Send the resulting list to Claude and collect the text for Gradio to display. Gradio can also include display fields, so the loop selects the two fields Claude needs. Start a new chat to show what an empty history does.
-Reference: https://gradio.app/guides/gradio-6-migration-guide
+Claude keeps no memory between calls. Gradio stores the conversation and passes it as history, a list of dictionaries. The loop copies the role and content of each earlier message, adds the new user message last, and sends the whole list to Claude. Gradio can include display fields in each dictionary, which is why the loop copies only the two fields Claude needs. The return line keeps only text blocks, as in M1, because a thinking block can come first. A new chat starts with an empty history, so Claude no longer knows the name. A KeyError for CLAUDE_API_KEY means .env is missing or not in the repository root.
+Reference: https://gradio.app/docs/gradio/chatinterface
 -->
 
 ---
 
-# M2.L1 · Mini lab: build a Nano Bank chatbot
+# M3.L1 · Mini lab: build a Nano Bank chatbot
 
 Keep the Gradio UI. Make its callback read a Nano Bank statement before calling Claude.
 
-1. Copy `claude_101_gradio.py` to `nano_bank_chatbot.py`. Run `uv add --script nano_bank_chatbot.py httpx`.
-2. In `nano-sandbox-bank-snippets/`, run `uv run python nano-bank.py`.
+1. Copy `m3_patterns/1_gradio_chatbot.py` to `nano_bank_chatbot.py`. Run `uv add --script nano_bank_chatbot.py httpx`.
+2. In `demo_bank_nano_sandbox/`, run `uv run python nano-bank.py`.
 3. Wire the statement into the callback, then run `uv run --python 3.13 nano_bank_chatbot.py` from the root.
 
 **Done when** the chat explains January’s **4,820 USD** net inflow and says the January closing balance is unavailable.
 
 <!--
-Timebox to seven minutes. Use a local copy of claude_101_gradio.py for the lab. If your Nano Bank instance prints a different port, use that port. Open /docs on the same base URL, then inspect the statement response. The exercise uses synthetic account ACC101 and only the statement GET. current_balance is deliberately excluded because the exercise asks about the January closing balance. The live endpoint does not return that historical value. Ask “What was January’s net flow?” and “What was the closing balance?” in the browser.
+Timebox to seven minutes. Use a local copy of m3_patterns/1_gradio_chatbot.py for the lab. If your Nano Bank instance prints a different port, use that port. Open /docs on the same base URL, then inspect the statement response. The exercise uses synthetic account ACC101 and only the statement GET. current_balance is deliberately excluded because the exercise asks about the January closing balance. The live endpoint does not return that historical value. Ask “What was January’s net flow?” and “What was the closing balance?” in the browser.
 -->
 
 ---
 
-# M2.L1 · Wire the statement into the callback
+# M3.L1 · Wire the statement into the callback
 
 Add `import httpx` and a second function that prepares the bank question.
 
 ```python
 def bank_reply(message, history):
-    url = "http://127.0.0.1:8002/accounts/ACC101/statement/2025/1"
+    url = "http://127.0.0.1:8000/accounts/ACC101/statement/2025/1"
     response = httpx.get(url, timeout=5)
     response.raise_for_status()
     statement = response.json()
@@ -137,7 +96,7 @@ Launch `gr.ChatInterface(bank_reply)` in the lab copy.
 In the lab copy, import httpx. Put bank_reply below reply and above the launch code. Change gr.ChatInterface(reply, ...) to gr.ChatInterface(bank_reply, ...). Here is the full callback with a message for a stopped bank server.
 
     def bank_reply(message, history):
-        url = "http://127.0.0.1:8002/accounts/ACC101/statement/2025/1"
+        url = "http://127.0.0.1:8000/accounts/ACC101/statement/2025/1"
         try:
             response = httpx.get(url, timeout=5)
             response.raise_for_status()
@@ -158,7 +117,7 @@ If the API is down, test the callback against the M1 fixture: month 2025-01, dep
 
 ---
 
-# M2.2 · Keep four things separate
+# M3.2 · Keep four things separate
 
 | Thing | Question it answers | Owned by |
 | --- | --- | --- |
@@ -171,7 +130,7 @@ Confusing these makes failures hard to diagnose.
 
 ---
 
-# M2.2 · Assemble the request visibly
+# M3.2 · Assemble the request visibly
 
 ```python
 def assemble_prompt(instruction, context, question):
@@ -190,7 +149,7 @@ actually owns the observed failure. If the net flow is wrong in Nano Bank’s JS
 
 ---
 
-# M2.3 · The five-pattern ladder
+# M3.3 · The five-pattern ladder
 
 | Pattern | Adds | Use when |
 | --- | --- | --- |
@@ -204,14 +163,14 @@ Each pattern introduces its own tests. One application can combine several patte
 
 ---
 
-# M2.3 · Pattern 1 — Direct call
+# M3.3 · Pattern 1 — Direct call
 
 ```python
 messages = [
     {"role": "user", "content": "Rewrite: Your January statement is ready."}
 ]
 response = client.messages.create(
-    model=model, max_tokens=128, messages=messages,
+    model=model, max_tokens=512, messages=messages,
 )
 ```
 
@@ -223,7 +182,7 @@ The Gradio demo starts here. The user supplies the complete input. An observable
 
 ---
 
-# M2.3 · Pattern 2 — Prompted application with structured output
+# M3.3 · Pattern 2 — Prompted application with structured output
 
 ```python
 class SupportHandoff(BaseModel):
@@ -239,7 +198,7 @@ The Nano Bank mini lab is a prompted application with a controlled scope and tex
 
 ---
 
-# M2.3 · Schema validation and business validation
+# M3.3 · Schema validation and business validation
 
 ```python
 def can_explain_statement(account_id):
@@ -258,7 +217,7 @@ ACC101 is a fixed synthetic classroom account. Real access checks would use auth
 
 ---
 
-# M2.3 · Pattern 3 — RAG
+# M3.3 · Pattern 3 — RAG
 
 Add retrieved facts and citations when the answer depends on current, private,
 or document-bound knowledge.
@@ -273,7 +232,7 @@ Keep the original retrieve → prompt → answer architecture. The Mini Lab make
 
 ---
 
-# M2.3 · Pattern 4 — Fine-tuning
+# M3.3 · Pattern 4 — Fine-tuning
 
 Add learned repeated behaviour only when a prompt/RAG baseline has evidence of
 a persistent gap on a stable, high-volume task.
@@ -286,7 +245,7 @@ a persistent gap on a stable, high-volume task.
 
 ---
 
-# M2.3 · Pattern 5 — Agentic workflow
+# M3.3 · Pattern 5 — Agentic workflow
 
 Add dynamic tool selection and multi-step control only when the steps genuinely
 vary at runtime.
@@ -297,7 +256,7 @@ vary at runtime.
 
 ---
 
-# M2.4 · Choose the simplest pattern that works
+# M3.4 · Choose the simplest pattern that works
 
 ```text
 Complete input + general language task → Direct call
@@ -315,7 +274,7 @@ Use ordinary Python for exact calculations and fixed sequences. A deterministic 
 
 ---
 
-# M2.L2 · Pattern lab: choose and defend
+# M3.L2 · Pattern lab: choose and defend
 
 | Build request | What to decide |
 |---|---|
@@ -331,7 +290,7 @@ Assign cases to pairs. At 38 minutes, each pair takes one case and compares its 
 
 ---
 
-# M2.L2 · Produce a decision card and one check
+# M3.L2 · Produce a decision card and one check
 
 ```text
 candidate | data needed | likely failure | simplest pattern
@@ -350,7 +309,7 @@ Timebox to ten minutes. Spend five choosing and writing, three trying a direct o
 
 <!-- _class: lead -->
 
-# M2.5 · The application owns the checks
+# M3.5 · The application owns the checks
 
 Use models through an explicit boundary.
 Choose a model boundary for the task.
@@ -365,13 +324,13 @@ Name one example from the room. Restate its evidence source, pattern and first t
 
 <!-- _class: lead -->
 
-# M2.A · Model selection reference
+# M3.A · Model selection reference
 
 Use these slides when a pattern decision also needs a model or a deployment choice.
 
 ---
 
-# M2.A · Model selection is an operating decision
+# M3.A · Model selection is an operating decision
 
 ```text
 task → quality → cost → latency → data boundary
@@ -394,7 +353,7 @@ all tasks. Use the Nano Bank chatbot to discuss what you would measure first.
 
 ---
 
-# M2.A · Open models: family before version
+# M3.A · Open models: family before version
 
 Examples include Qwen, Llama, Mistral, and Gemma families.
 
@@ -417,7 +376,7 @@ licence, and distribution rights can all have different boundaries.
 
 ---
 
-# M2.A · Size is one dial
+# M3.A · Size is one dial
 
 ```text
 task fit + supplied context + prompting + model size
@@ -442,7 +401,7 @@ the tests for this workflow?
 
 ---
 
-# M2.A · What size buys
+# M3.A · What size buys
 
 | Tier | Open-weight size* | Good first use |
 | --- | --- | --- |
@@ -469,7 +428,7 @@ selection and a test of a more capable model.
 
 ---
 
-# M2.A · Closed models change the operating model
+# M3.A · Closed models change the operating model
 
 ```text
 no download → no GPU → one HTTP call
@@ -492,7 +451,7 @@ contract before asking which model is strongest.
 
 ---
 
-# M2.A · Service boundaries trade different things
+# M3.A · Service boundaries trade different things
 
 | Boundary | You gain | You take on |
 | --- | --- | --- |
@@ -513,7 +472,7 @@ and availability boundary.
 
 ---
 
-# M2.A · Match the model to the job
+# M3.A · Match the model to the job
 
 | Model kind | Use it when | Example |
 | --- | --- | --- |

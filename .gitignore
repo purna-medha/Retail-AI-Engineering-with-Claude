@@ -11,3 +11,4 @@ instructor-notes
 .DS_Store
 .venv
 .gradio
+.deepeval

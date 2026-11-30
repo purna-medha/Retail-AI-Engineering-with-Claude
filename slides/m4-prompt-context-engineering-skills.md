@@ -54,7 +54,7 @@ Ask how the dashboard should handle a region with missing revenue. A specific in
 | **Prompt** | What you ask the model to do | “Summarize the decisions and next steps in three bullets.” |
 | **Context** | Information the model needs for the task | The email thread containing those decisions and next steps |
 
-The complete request can include the ask, instructions, and context. In M2, the application assembled those parts before calling Claude.
+The complete request can include the ask, instructions, and context. In M3, the application assembled those parts before calling Claude.
 
 **Check.** If you need the decisions from one meeting, what would you put in the prompt? Which emails would you include?
 

@@ -24,7 +24,7 @@ Plan for 35 minutes. Spend 3 on why Python, 7 on uv and libraries, 17 running th
 - **Deep ecosystem.** `httpx` sends requests, FastAPI exposes the API, and SQLModel works with SQLite.
 - **One language for the workflow.** Load data, apply rules, call a model, validate the result, and log what happened.
 
-Today, trace one Nano Bank request end to end. All examples use `nano-sandbox-bank-snippets/`.
+Today, trace one Nano Bank request end to end. All examples use `demo_bank_nano_sandbox/`.
 
 <!--
 An AI engineer ships and operates a feature. An AI researcher improves models. Today we are building around an existing model. Python’s advantages here are library depth and fast feedback. If asked about Java, TypeScript or C, compare the same bank rule in a language the room knows. The rule is portable, and the ecosystem determines how much glue the team writes.
@@ -54,10 +54,10 @@ Most learners did this yesterday. Spend one or two minutes here. Homebrew users 
 From the repository root:
 
 ```bash
-cd nano-sandbox-bank-snippets
+cd demo_bank_nano_sandbox
 uv sync
 uv run python --version
-uv run python hello-world.py
+uv run python ../snippets/m0_python/0_hello_world.py
 ```
 
 Expect Python **3.13.x** and `Simple Python Program running with UV`.
@@ -114,7 +114,7 @@ Show the two Python files side by side. Uvicorn runs the app. FastAPI routes and
 
 # Start the app and read a statement
 
-From `nano-sandbox-bank-snippets/`, in terminal 1:
+From `demo_bank_nano_sandbox/`, in terminal 1:
 
 ```bash
 uv run python nano-bank.py
@@ -195,7 +195,7 @@ Show the SQLModel select and the two sum expressions in the source. Discuss the 
 
 # Read and write from Python
 
-In terminal 2, from `nano-sandbox-bank-snippets/`:
+In terminal 2, from `demo_bank_nano_sandbox/`:
 
 ```bash
 uv run python nano-bank-client.py
