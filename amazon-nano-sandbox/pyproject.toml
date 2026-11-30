@@ -1,0 +1,16 @@
+[project]
+name = "nano-amazon-sandbox"
+version = "0.1.0"
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=2.10.0",
+    "fastapi>=0.162.5",
+    "fastembed>=0.9.1",
+    "gradio>=6.32.0",
+    "httpx>=0.28.1",
+    "llama-index-core>=0.14.25",
+    "llama-index-embeddings-fastembed>=0.8.0",
+    "python-dotenv>=1.2.4",
+    "sqlmodel>=0.0.49",
+    "uvicorn>=0.54.0",
+]
